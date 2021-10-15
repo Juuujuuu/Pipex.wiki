@@ -5,8 +5,16 @@ Un pipe permet à deux processus de s'échanger des données. Les commandes Shel
 Dans cet exemple, la sortie standard (stdout) de 'envoyeur' est reliée à l'entrée standard (stdin) de 'receveur'.
 
 Les tubes ou pipes permettent de rediriger directement le canal de sortie → d'une commande vers → le canal d'entrée d'autre.
+Un tube est un moyen de transmission de données d'un processus à un autre (Fig-IV-1). Comme il est implanté par fichier, il sera désigné par des descripteurs et manipulé par les primitives read() et write(). Mais avec les particularités suivantes:
+
 
 Source : https://debian-facile.org/doc:programmation:shell:pipe
+Source 2 : https://www.emi.ac.ma/ntounsi/COURS/C/Pipe/pipe.html
+
+
+
+***
+
 
 Un pipe est aussi appelé FIFO (First In First Out) cela signifie que les données qui sortiront en premier de envoyeur seront également les données qui rentreront en premier dans receveur.
 
@@ -14,3 +22,24 @@ Cependant, l'ordre est celui dans lequel les appels-système à WRITE et READ on
 
 Par défaut, les pipe sont bloquants, ce qui signifie que lorsque envoyeur écrit dans le pipe, il s'endort jusqu'à ce que le processus receveur ait terminé de TOUT lire, ce qui réveille envoyeur.
 Si receveur est prêt à lire dans le pipe mais qu'envoyeur n'y a encore rien écrit, receveur s'endort et se réveillera dès qu'il y aura quelque chose à lire.
+
+
+***
+
+### Création d'un pipe dans un processus unique 
+
+Un pipe possède deux extremités.
+Il n'est possible de faire passer des informations que dans un sens unique. On peut donc écrire des informations à l'entré et en lire à la sortie.
+Les deux extrémités sont référencés par des descripteurs de fichiers (des entiers stoqués dans la variable fd).
+un pipe dans un processus
+
+fd[1] > pipe > fd[0]
+
+### Création d'un pipe dans un processus ayant un fils 
+
+La différence avec l'exemple précedent est que, en plus de créer un pipe, notre processus cré un fils. Le pipe est alors automatiquement partagé entre le père et le fils. Si l'un écrit dans le pipe alors on ne sait pas lequel des deux va recevoir l'information. Ceci peut donner des résultats inattendus.
+
+fd[1] (processus père) > pipe > fd[0] (processus fils)
+
+
+Source : http://www.zeitoun.net/articles/communication-par-tuyau/start

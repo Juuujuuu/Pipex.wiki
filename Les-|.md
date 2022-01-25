@@ -31,7 +31,6 @@ Si receveur est prêt à lire dans le pipe mais qu'envoyeur n'y a encore rien é
 Un pipe possède deux extremités.
 Il n'est possible de faire passer des informations que dans un sens unique. On peut donc écrire des informations à l'entré et en lire à la sortie.
 Les deux extrémités sont référencés par des descripteurs de fichiers (des entiers stoqués dans la variable fd).
-un pipe dans un processus
 
 fd[1] > pipe > fd[0]
 

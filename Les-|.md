@@ -5,7 +5,7 @@ Un pipe permet à deux processus de s'échanger des données. Les commandes Shel
 Dans cet exemple, la sortie standard (stdout) de 'envoyeur' est reliée à l'entrée standard (stdin) de 'receveur'.
 
 Les tubes ou pipes permettent de rediriger directement le canal de sortie → d'une commande vers → le canal d'entrée d'autre.
-Un tube est un moyen de transmission de données d'un processus à un autre (Fig-IV-1). Comme il est implanté par fichier, il sera désigné par des descripteurs et manipulé par les primitives read() et write(). Mais avec les particularités suivantes:
+Un tube est un moyen de transmission de données d'un processus à un autre (Fig-IV-1). Comme il est implanté par fichier, il sera désigné par des descripteurs et manipulé par les primitives read() et write(). 
 
 
 Source : https://debian-facile.org/doc:programmation:shell:pipe

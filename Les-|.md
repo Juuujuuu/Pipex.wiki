@@ -65,3 +65,27 @@ pid_t data type stands for process identification and it is used to represent pr
 The type of pid_t data is a signed integer type (signed int or we can say int).
 
 Source : https://www.includehelp.com/c/process-identification-pid_t-data-type.aspx
+
+
+---- 
+
+L'appel système
+        #include <unistd.h>
+        int pipe (ind fd[2]) ; 
+crée une structure de communication appelée tube (pipe en anglais).
+
+Il retourne deux descripteurs de fichiers, fd[0] et fd[1].
+
+fd[0] est ouvert en lecture sur le tube et fd[1] est ouvert en écriture sur le tube.
+
+Les valeurs écrites sur fd[1] par la primitive write() pourront être lues sur fd[0] avec la primitive read().
+
+Une opération de lecture (read()) sur un pipe vide
+est bloquante si un descripteur est encore ouvert sur le tube en écriture ;
+retourne 0 si tous les descripteurs en écriture sur le tube ont été fermés.
+pipe() retourne normalement 0 ; -1 en cas d'erreur.
+
+Source : https://www.cristal.univ-lille.fr/~marquet/ens/sem/tubes/tubes001.html
+
+
+Source : https://www.i3s.unice.fr/~tettaman/Classes/L2I/ProgSys/5_ProgSysLinuxTube.pdf

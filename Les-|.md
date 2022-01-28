@@ -42,3 +42,26 @@ fd[1] (processus père) > pipe > fd[0] (processus fils)
 
 
 Source : http://www.zeitoun.net/articles/communication-par-tuyau/start
+
+
+---- 
+
+Manipulation des tubes 
+
+1) La création 
+2) La lecture
+3) L'écriture
+4) La fermeture
+
+Source : https://www.tala-informatique.fr/wiki/index.php/C_pipe
+
+
+--- 
+
+Le type pid_t 
+
+pid_t data type stands for process identification and it is used to represent process ids. Whenever, we want to declare a variable that is going to be deal with the process ids we can use pid_t data type.
+
+The type of pid_t data is a signed integer type (signed int or we can say int).
+
+Source : https://www.includehelp.com/c/process-identification-pid_t-data-type.aspx

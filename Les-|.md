@@ -89,3 +89,14 @@ Source : https://www.cristal.univ-lille.fr/~marquet/ens/sem/tubes/tubes001.html
 
 
 Source : https://www.i3s.unice.fr/~tettaman/Classes/L2I/ProgSys/5_ProgSysLinuxTube.pdf
+
+
+
+---- 
+
+
+Les processus 
+
+
+Source : https://www.lri.fr/~mandel/systeme/systeme-05.pdf
+
